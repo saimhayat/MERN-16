@@ -23,31 +23,34 @@ export const WishlistProvider = ({ children }) => {
     }
   }, [wishlistItems]); // The effect runs whenever 'wishlistItems' state changes
 
+  // ✅ Add product to wishlist (only if not already in)
   const addToWishlist = (product) => {
     setWishlistItems((prevItems) => {
-      // Check if item already exists in wishlist
-      const existingItem = prevItems.find(item => item.id === product.id);
+      const existingItem = prevItems.find(item => item._id === product._id);
       if (existingItem) {
-        // If it exists, you might want to do nothing or alert the user
-        console.log('Item already in wishlist:', product.name);
+        console.log('Item already in wishlist:', product.title);
         return prevItems; // No change
       }
-      // If it doesn't exist, add it
-      return [...prevItems, product]; // Add the entire product object
+      return [...prevItems, product];
     });
   };
 
+  // ✅ Remove product by _id
   const removeFromWishlist = (productId) => {
-    setWishlistItems((prevItems) => prevItems.filter(item => item.id !== productId));
+    setWishlistItems((prevItems) =>
+      prevItems.filter(item => item._id !== productId)
+    );
   };
 
+  // ✅ Clear entire wishlist
   const clearWishlist = () => {
     setWishlistItems([]);
   };
-  
 
   return (
-    <WishlistContext.Provider value={{ wishlistItems, addToWishlist, removeFromWishlist, clearWishlist }}>
+    <WishlistContext.Provider
+      value={{ wishlistItems, addToWishlist, removeFromWishlist, clearWishlist }}
+    >
       {children}
     </WishlistContext.Provider>
   );

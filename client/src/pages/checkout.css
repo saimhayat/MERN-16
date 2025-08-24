@@ -189,3 +189,16 @@
         grid-column: span 2;
     }
 }
+
+/* Force error messages to be red */
+.error {
+  color: red !important;
+  font-size: 0.875rem;
+  margin-top: 4px;
+  font-weight: 500;
+}
+
+.input-error {
+  border: 1px solid red !important;
+  outline: none;
+}

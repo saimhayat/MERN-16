@@ -34,7 +34,7 @@ export const Cart = () => {
           <>
             <div className="cart-items">
               {cart.map(item => (
-                <div key={item.id} className="cart-item">
+                <div key={item._id} className="cart-item">
                   <img src={item.image} alt={item.title} className="cart-item-image" />
                   <div className="cart-item-details">
                     {/* ✅ Show full product title */}
@@ -44,7 +44,7 @@ export const Cart = () => {
 
                     <div className="cart-item-quantity-controls">
                       <button
-                        onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                        onClick={() => updateQuantity(item._id, item.quantity - 1)}
                         className="quantity-btn"
                         disabled={item.quantity <= 1}
                       >
@@ -52,7 +52,7 @@ export const Cart = () => {
                       </button>
                       <span className="item-quantity">{item.quantity}</span>
                       <button
-                        onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                        onClick={() => updateQuantity(item._id, item.quantity + 1)}
                         className="quantity-btn"
                       >
                         +
@@ -60,7 +60,7 @@ export const Cart = () => {
                     </div>
 
                     <button
-                      onClick={() => removeFromCart(item.id)}
+                      onClick={() => removeFromCart(item._id)}
                       className="remove-from-cart-btn"
                     >
                       Remove

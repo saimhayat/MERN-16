@@ -10,7 +10,7 @@ export const WishlistPage = () => {
 
   const handleAddToCartFromWishlist = (product) => {
     addToCart(product);
-    removeFromWishlist(product.id); // Optional: remove after adding
+    removeFromWishlist(product._id); // ✅ use _id
     alert(`${product.title} has been added to your cart!`);
   };
 
@@ -33,14 +33,14 @@ export const WishlistPage = () => {
 
       <div className="wishlist-grid mb-8">
         {wishlistItems.map((item) => (
-          <div key={item.id} className="wishlist-item product-card">
-            <Link to={`/product/${item.id}`} className="wishlist-item-image-wrapper">
+          <div key={item._id} className="wishlist-item product-card">
+            <Link to={`/product/${item._id}`} className="wishlist-item-image-wrapper">
               <img src={item.image} alt={item.title} className="wishlist-item-image product-image" />
             </Link>
             <div className="wishlist-item-details product-info">
               {/* ✅ Show full product title */}
               <h3 className="product-name">
-                <Link to={`/product/${item.id}`} className="product-name-link">
+                <Link to={`/product/${item._id}`} className="product-name-link">
                   {item.title}
                 </Link>
               </h3>
@@ -55,7 +55,7 @@ export const WishlistPage = () => {
                   Add to Cart
                 </button>
                 <button
-                  onClick={() => removeFromWishlist(item.id)}
+                  onClick={() => removeFromWishlist(item._id)} // ✅ use _id
                   className="btn wishlist-btn"
                 >
                   Remove

@@ -26,7 +26,7 @@ export const Home = () => {
   useEffect(() => {
     const getProductsFromAPI = async () => {
       try {
-        const res = await fetch('https://fakestoreapi.com/products');
+        const res = await fetch('http://localhost:7000/products');
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
         setProducts(data);            // save to state
@@ -178,7 +178,7 @@ export const Home = () => {
         <div className="product-grid">
           {displayedProducts.length ? (
             displayedProducts.map(product => (
-              <ProductCard key={product.id} product={product} />
+              <ProductCard key={product._id} product={product} />
             ))
           ) : (
             <p className="no-products-message">

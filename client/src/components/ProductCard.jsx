@@ -7,11 +7,11 @@ export const ProductCard = ({ product }) => {
   const { addToCart } = useContext(CartContext);
   const { wishlistItems, addToWishlist, removeFromWishlist } = useContext(WishlistContext);
 
-  const isInWishlist = wishlistItems.some(item => item.id === product.id);
+  const isInWishlist = wishlistItems.some(item => item._id === product._id);
 
   const handleWishlistClick = () => {
     if (isInWishlist) {
-      removeFromWishlist(product.id);
+      removeFromWishlist(product._id);
       console.log('Removed from wishlist:', product.title);
     } else {
       addToWishlist(product);
@@ -47,7 +47,7 @@ export const ProductCard = ({ product }) => {
       {/* ✅ Product Info */}
       <div className="product-info">
         <h3 className="product-name" title={product.title}>
-          <Link to={`/product/${product.id}`} className="product-name-link">
+          <Link to={`/product/${product._id}`} className="product-name-link">
             {product.title}
           </Link>
         </h3>

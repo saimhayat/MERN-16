@@ -26,10 +26,10 @@ export const CartProvider = ({ children }) => {
   // ✅ Add to cart (increment quantity if item already exists)
   const addToCart = (product) => {
     setCart((prevCart) => {
-      const existingItem = prevCart.find(item => item.id === product.id);
+      const existingItem = prevCart.find(item => item._id === product._id);
       if (existingItem) {
         return prevCart.map(item =>
-          item.id === product.id
+          item._id === product._id
             ? { ...item, quantity: item.quantity + 1 }
             : item
         );
@@ -38,15 +38,17 @@ export const CartProvider = ({ children }) => {
     });
   };
 
+  // ✅ Remove item by _id
   const removeFromCart = (productId) => {
-    setCart((prevCart) => prevCart.filter(item => item.id !== productId));
+    setCart((prevCart) => prevCart.filter(item => item._id !== productId));
   };
 
+  // ✅ Update quantity
   const updateQuantity = (productId, newQuantity) => {
     if (newQuantity < 1) return; // Prevent quantity below 1
     setCart((prevCart) =>
       prevCart.map(item =>
-        item.id === productId ? { ...item, quantity: newQuantity } : item
+        item._id === productId ? { ...item, quantity: newQuantity } : item
       )
     );
   };
@@ -78,3 +80,4 @@ export const CartProvider = ({ children }) => {
     </CartContext.Provider>
   );
 };
+ 
